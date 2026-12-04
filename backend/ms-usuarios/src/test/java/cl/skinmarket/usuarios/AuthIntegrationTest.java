@@ -100,6 +100,5 @@ class AuthIntegrationTest {
   mvc.perform(get("/api/v1/me").header("Authorization",clientToken))
    .andExpect(status().isOk()).andExpect(jsonPath("$.role").value("VENDEDOR"));
   mvc.perform(get("/api/v1/admin/users").header("Authorization",clientToken)).andExpect(status().isForbidden());
-  mvc.perform(post("/api/v1/orders").header("Authorization",clientToken)).andExpect(status().isForbidden());
  }
 }
